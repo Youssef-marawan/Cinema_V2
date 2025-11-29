@@ -1,0 +1,73 @@
+﻿@using Cinema_V2.ViewModel
+@model RegisterVM
+
+<div class="card mb-5">
+    <div class="card-header bg-body-tertiary pt-3 pb-2">
+        <h5 class="mb-0">Register</h5>
+    </div>
+    <div class="card-body py-4">
+        <form method="post" asp-action="Register">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label class="form-label" asp-for="Name">Name</label>
+                <input class="form-control" asp-for="Name" placeholder="John Smith" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="Email">Email</label>
+                <input class="form-control" asp-for="Email" placeholder="Email address" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="Address">Address</label>
+                <input class="form-control" asp-for="Address" placeholder="Your Address" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="UserName">UserName</label>
+                <input class="form-control" asp-for="UserName" placeholder="John Smith" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+
+            <div class="row gx-2">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="Password">Password</label>
+                        <input class="form-control" asp-for="Password" placeholder="Password" type="password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="ConfirmPassword">Confirm Password</label>
+                        <input class="form-control" asp-for="ConfirmPassword" placeholder="Confirm Password" type="password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="terms" required id="termsCheckbox" />
+                <label class="form-check-label" for="termsCheckbox">
+                    I accept the <a href="#!">terms</a> and <a href="#!">privacy policy</a>
+                </label>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Register" class="btn btn-primary w-100" />
+            </div>
+        </form>
+        <div class="mt-3 text-center">
+            <span>Already have an account? </span>
+            <a asp-action="Login" asp-controller="Account">Login</a>
+        </div>
+        
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

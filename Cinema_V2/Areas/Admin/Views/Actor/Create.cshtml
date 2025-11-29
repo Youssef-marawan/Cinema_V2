@@ -1,0 +1,49 @@
+﻿@model Cinema_V2.Models.Actor
+<div class="row g-0">
+    <div class="col-lg-8 pe-lg-2">
+        <div class="card mb-3">
+            <div class="card-header bg-body-tertiary">
+                <h6 class="mb-0">Basic information</h6>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row flex-between-center">
+                                <div class="col-md">
+                                    <h5 class="mb-2 mb-md-0">Add a Actor</h5>
+                                </div>
+                                <div class="col-auto">
+                                    <a href="/Admin/Actor/Index" class="btn btn-danger">Discard</a>
+                                    <button class="btn btn-primary" role="button" type="submit">Add Actor </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row gx-2">
+                        <div class="col-12 mb-3">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" id="Movie-name" type="text" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                       
+                        <div class="col-12 mb-3">
+                            <label class="form-label" asp-for="Image"></label>
+                            <input class="form-control" asp-for="Image" type="file">
+                            
+                        </div>
+                       </div>
+                </form>
+            </div>
+        </div>
+
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+}

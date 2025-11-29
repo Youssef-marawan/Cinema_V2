@@ -1,0 +1,134 @@
+﻿@using Cinema_V2.ViewModel
+@model CompanyVM
+<div class="row">
+    <div class="col-12">
+        <div class="card h-lg-100 overflow-hidden">
+            <div class="card-body p-0">
+                <div class="table-responsive scrollbar">
+                    <div class="card-footer bg-light py-2">
+                        <div class="row flex-between-center">
+
+
+                            <div class="col-auto-"><a class="btn btn-sm btn-success me-1" href="@Url.Action("Create", "ProductionCompany", new { area = "Admin" })">ADD</a></div>
+                        </div>
+                    </div>
+                    <table class="table table-dashboard mb-0 table-borderless fs--1 border-200 align-middle">
+                        <thead class="bg-light">
+                            <tr class="text-900 text-center">
+                                <th scope="col" class="text-start">Name</th>
+                                <th scope="col" class="text-start">Image</th>
+
+                               
+
+                                <th scope="col">Options</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.companies)
+                            {
+                                <tr class="border-bottom border-200 text-center">
+
+                                    <td class="align-middle text-start">
+                                        <h6 class="mb-0 fw-semi-bold">
+
+                                            @item.Name
+
+                                        </h6>
+                                    </td>
+
+                                    <td class="align-middle text-start">
+                                        <img class="rounded-1 border border-200 me-2"
+                                             src="@Url.Content($"~/Images/productionCompany/{item.Image}")"
+                                             width="60"
+                                             alt="@item.Name" />
+                                    </td>
+
+
+
+
+
+                                   
+
+                                    <td class="align-middle">
+                                        <a class="btn btn-sm btn-primary me-1"
+                                           href="@Url.Action("Edit", "ProductionCompany", new { id = item.Id, area = "Admin" })">
+                                            Edit
+                                        </a>
+                                        <a href="/Admin/ProductionCompany/Delete/@item.Id" class="btn btn-sm btn-danger btn-delete">Delete</a>
+
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@if (Model.TotalPages > 1)
+{
+    <div class="card-footer bg-body-tertiary d-flex justify-content-center">
+        <div>
+            <a class="btn btn-falcon-default btn-sm me-2 @(Model.CurrentPage == 1 ? "disabled" : "")"
+               href="/?CurrentPage=@(Model.CurrentPage - 1)"
+               data-bs-toggle="tooltip" data-bs-placement="top" title="Prev">
+                <span class="fas fa-chevron-left"></span>
+            </a>
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <a class="btn btn-sm btn-falcon-default @(Model.CurrentPage == i ? "text-info" : "") me-2" href="/?CurrentPage=@i">@i</a>
+            }
+
+            <a class="btn btn-falcon-default btn-sm me-2 @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")"
+               href="/?CurrentPage=@(Model.CurrentPage + 1)"
+               data-bs-toggle="tooltip" data-bs-placement="top" title="next">
+                <span class="fas fa-chevron-right"></span>
+            </a>
+        </div>
+    </div>
+}
+
+
+
+
+    <script>
+         document.addEventListener("DOMContentLoaded", function () {
+        const deleteButtons = document.querySelectorAll(".btn-delete");
+
+        deleteButtons.forEach(button => {
+            button.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                const url = this.tagName === "A" ? this.getAttribute("href") : this.dataset.url;
+
+                Swal.fire({
+                    title: "Are you sure?",
+                    text: "This action cannot be undone!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#d33",
+                    cancelButtonColor: "#3085d6",
+                    confirmButtonText: "Yes, delete it!"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                            title: "Deleted!",
+                            text: "Your file has been deleted.",
+                            icon: "success",
+                            timer: 1500,
+                            showConfirmButton: false
+                        }).then(() => {
+                            window.location.href = url;
+                        });
+                    }
+                });
+            });
+        });
+    });
+
+</script>
+
+
+
+

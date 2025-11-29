@@ -1,0 +1,128 @@
+﻿@model Cinema_V2.Models.Movie
+<div class="row g-0">
+    <div class="col-lg-8 pe-lg-2">
+        <div class="card mb-3">
+            <div class="card-header bg-body-tertiary">
+                <h6 class="mb-0">Basic information</h6>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="row flex-between-center">
+                                <div class="col-md">
+                                    <h5 class="mb-2 mb-md-0">Add a Movie</h5>
+                                </div>
+                                <div class="col-auto">
+                                    <a href="/Admin/Movie/Index" class="btn btn-danger">Discard</a>
+
+                                    <button class="btn btn-primary" role="button" type="submit">Add Movie </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row gx-2">
+                        <div class="col-12 mb-3">
+                            <label asp-for="Title" class="form-label"></label>
+                            <input asp-for="Title" class="form-control" id="Movie-name" type="text" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 mb-3">
+
+                            <label class="form-label" asp-for="Description"></label>
+                            <textarea class="form-control"
+                                      asp-for="Description"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label" asp-for="ReleaseDate"></label>
+                            <input class="form-control" asp-for="ReleaseDate">
+                            <span asp-validation-for="ReleaseDate" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label" asp-for="DurationMinutes"></label>
+                            <input class="form-control" asp-for="DurationMinutes">
+                            <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label" asp-for="Director"></label>
+                            <input class="form-control" asp-for="Director">
+                            <span asp-validation-for="Director" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label" asp-for="MainImage"></label>
+                            <input class="form-control" asp-for="MainImage" type="file">
+                            <span asp-validation-for="MainImage" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label" asp-for="Price"></label>
+                            <input class="form-control" asp-for="Price">
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label" asp-for="DiscountPrice"></label>
+                            <input class="form-control" asp-for="DiscountPrice">
+                            <span asp-validation-for="DiscountPrice" class="text-danger"></span>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <label class="form-label" asp-for="CategoryId"></label>
+                            <select class="form-select" asp-for="CategoryId">
+                                <option>Select category</option>
+                                @if (ViewBag.Categories != null)
+                                {
+                                    foreach (var item in ViewBag.Categories)
+                                    {
+                                        <option value="@item.Id">@item.Name</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="Category" class="text-danger"></span>
+
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <label class="form-label" asp-for="ProductionCompanyId"></label>
+                            <select class="form-select" asp-for="ProductionCompanyId">
+                                <option>Select company</option>
+                                @if (ViewBag.Companies != null)
+                                {
+                                    foreach (var item in ViewBag.Companies)
+                                    {
+                                        <option value="@item.Id">@item.Name</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="Category" class="text-danger"></span>
+                        </div>
+                        <!--
+                        <div class="col-sm-6 mb-3">
+                                                    <span asp-validation-for="Actors" class="text-danger"></span>
+                                                    <label asp-for="Actors" class="form-label"></label>
+                                                    <select asp-for="Actors" class="form-select" multiple>
+                                                        <option>Select actors</option>
+                                                        @if (ViewBag.actors != null)
+                                                        {
+                                                                foreach (var item in ViewBag.actors)
+                                                                {
+                                                                        <option value="@item.Id">@item.Name</option>
+                                                                }
+                                                        }
+                                                    </select>
+                                                    <span asp-validation-for="Actors" class="text-danger"></span>
+                                                </div>
+                        -->
+                        
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+}
