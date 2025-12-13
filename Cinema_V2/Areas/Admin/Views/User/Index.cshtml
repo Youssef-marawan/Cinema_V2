@@ -1,0 +1,90 @@
+﻿@model IEnumerable<ApplicationUser>
+
+<div class="card mb-3" id="customersTable" data-list='{"valueNames":["name","email","phone","address","state","joined"],"page":10,"pagination":true}'>
+    <div class="card-header">
+        <div class="row flex-between-center">
+            <div class="col-4 col-sm-auto d-flex align-items-center pe-0">
+                <h5 class="fs-9 mb-0 text-nowrap py-2 py-xl-0">Customers</h5>
+            </div>
+            <div class="col-8 col-sm-auto text-end ps-2">
+                <div class="d-none" id="table-customers-actions">
+                    <div class="d-flex">
+                        <select class="form-select form-select-sm" aria-label="Bulk actions">
+                            <option selected="">Bulk actions</option>
+                            <option value="Refund">Refund</option>
+                            <option value="Delete">Delete</option>
+                            <option value="Archive">Archive</option>
+                        </select>
+                        <button class="btn btn-falcon-default btn-sm ms-2" type="button">Apply</button>
+                    </div>
+                </div>
+                <div id="table-customers-replace-element">
+                    <button class="btn btn-falcon-default btn-sm" type="button">
+                        <span class="fas fa-plus" data-fa-transform="shrink-3 down-2"></span>
+                        <span class="d-none d-sm-inline-block ms-1">New</span>
+                    </button>
+                    <button class="btn btn-falcon-default btn-sm mx-2" type="button">
+                        <span class="fas fa-filter" data-fa-transform="shrink-3 down-2"></span>
+                        <span class="d-none d-sm-inline-block ms-1">Filter</span>
+                    </button>
+                    <button class="btn btn-falcon-default btn-sm" type="button">
+                        <span class="fas fa-external-link-alt" data-fa-transform="shrink-3 down-2"></span>
+                        <span class="d-none d-sm-inline-block ms-1">Export</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive scrollbar">
+            <table class="table table-sm table-striped fs-10 mb-0 overflow-hidden">
+                <thead class="bg-200">
+                    <tr>
+                        <th class="text-900 sort align-middle white-space-nowrap px-3" data-sort="name">Name</th>
+                        <th class="text-900 sort align-middle white-space-nowrap px-3" data-sort="email">Email</th>
+                        <th class="text-900 sort align-middle white-space-nowrap px-3" data-sort="phone">Phone</th>
+                        <th class="text-900 sort align-middle white-space-nowrap px-3" data-sort="address" style="min-width: 200px;">Address</th>
+                        <th class="text-900 sort align-middle white-space-nowrap px-3" data-sort="state">State</th>
+                        <th class="text-900 sort align-middle white-space-nowrap px-3">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="list" id="table-customers-body">
+                    @foreach (var item in Model)
+                    {
+                        <tr class="btn-reveal-trigger">
+                            <td class="name align-middle white-space-nowrap py-2 px-3">
+                                <a class="d-flex align-items-center" href="#!">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-1">
+                                            <h5 class="mb-0 fs-10">@item.Name</h5>
+                                        </div>
+                                    </div>
+                                </a>
+                            </td>
+                            <td class="email align-middle py-2 px-3"><a href="mailto:@item.Email">@item.Email</a></td>
+                            <td class="phone align-middle white-space-nowrap py-2 px-3"><a href="tel:@item.PhoneNumber">@item.PhoneNumber</a></td>
+                            <td class="address align-middle white-space-nowrap py-2 px-3">@item.Address</td>
+                            <td class="state align-middle text-center py-2 px-3">
+                               @if(item.LockoutEnabled)
+                                {
+                                    <span class="badge bg-success">UnLocked</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Locked</span>
+                                }
+                                
+                            </td>
+                            <td class="align-middle text-center py-2 px-3">
+                                <a href="/Admin/User/LockUnLock/@item.Id"
+                                   class="btn btn-sm btn-primary">
+                                    Change
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -33,6 +33,13 @@ namespace Cinema_V2.Areas.Identity.Controllers
             _DbContext = context;
         }
 
+        public async Task<IActionResult> Logout()
+        {
+            await _SignInManager.SignOutAsync();
+            return RedirectToAction(nameof(Login));
+        }
+
+
         [HttpGet]
         public IActionResult Register()
         {
@@ -127,6 +134,12 @@ namespace Cinema_V2.Areas.Identity.Controllers
             var result = await _SignInManager.PasswordSignInAsync(user, loginVM.Password, loginVM.RememberMe, lockoutOnFailure: false);
             if (!result.Succeeded)
             {
+                if (!user.LockoutEnabled)
+                {
+                    ModelState.AddModelError(string.Empty, "Blocked User");
+                    return View(loginVM);
+
+                }
                 if (result.IsNotAllowed)
                     ModelState.AddModelError(string.Empty, "Please Confirm Your Account!");
                 else

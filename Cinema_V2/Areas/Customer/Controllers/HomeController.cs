@@ -1,9 +1,11 @@
 ﻿using Cinema_V2.DataAccess;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cinema_V2.Areas.Customer.Controllers
 {
+    [Authorize]
     [Area("Customer")]
     public class HomeController : Controller
     {

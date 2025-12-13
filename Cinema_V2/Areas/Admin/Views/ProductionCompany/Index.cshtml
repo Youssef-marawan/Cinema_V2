@@ -1,4 +1,5 @@
-﻿@using Cinema_V2.ViewModel
+﻿@using Cinema_V2.Utilities
+@using Cinema_V2.ViewModel
 @model CompanyVM
 <div class="row">
     <div class="col-12">
@@ -54,8 +55,11 @@
                                            href="@Url.Action("Edit", "ProductionCompany", new { id = item.Id, area = "Admin" })">
                                             Edit
                                         </a>
-                                        <a href="/Admin/ProductionCompany/Delete/@item.Id" class="btn btn-sm btn-danger btn-delete">Delete</a>
+                                        @if (User.IsInRole(SD.SUPER_ADMIN_ROLE))
+                                        {
+                                            <a href="/Admin/ProductionCompany/Delete/@item.Id" class="btn btn-sm btn-danger btn-delete">Delete</a>
 
+                                        }
                                     </td>
                                 </tr>
                             }

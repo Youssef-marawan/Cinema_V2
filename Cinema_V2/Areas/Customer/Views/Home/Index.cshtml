@@ -44,7 +44,9 @@
                     <div class="border rounded-1 h-100 d-flex flex-column justify-content-between pb-3">
                         <div class="overflow-hidden">
                             <div class="position-relative rounded-top overflow-hidden">
-                                <a class="d-block" href="../../../app/e-commerce/product/product-details.html"><img class="img-fluid rounded-top" src="~/Images/Movies/@item.MainImage" alt="" /></a><span class="badge rounded-pill bg-success position-absolute mt-2 me-2 z-2 top-0 end-0">New</span>
+                                <a class="d-block" href="@Url.Action("Index", "Details", new { id = item.Id, area = "Customer" })"><img class="img-fluid rounded-top" src="~/Images/Movies/@item.MainImage" alt="" /></a>
+            
+                <span class="badge rounded-pill bg-success position-absolute mt-2 me-2 z-2 top-0 end-0">New</span>
                             </div>
                             <div class="p-3">
 

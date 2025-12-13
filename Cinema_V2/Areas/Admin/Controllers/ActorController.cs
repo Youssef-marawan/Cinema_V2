@@ -1,12 +1,15 @@
 ﻿using Cinema_V2.DataAccess;
 using Cinema_V2.Models;
+using Cinema_V2.Utilities;
 using Cinema_V2.ViewModel;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing.Constraints;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cinema_V2.Areas.Admin.Controllers
 {
+    [Authorize(Roles =$"{SD.ADMIN_ROLE},{SD.SUPER_ADMIN_ROLE}")]
     [Area("Admin")]
     public class ActorController : Controller
     {
@@ -63,6 +66,7 @@ namespace Cinema_V2.Areas.Admin.Controllers
             }  
             return View(actor);
         }
+        [Authorize(Roles = SD.SUPER_ADMIN_ROLE)]
         public IActionResult Delete(int id)
         {
             var actor = _DbContext.Actors.Find(id);

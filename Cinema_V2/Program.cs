@@ -1,6 +1,7 @@
 using Cinema_V2.DataAccess;
 using Cinema_V2.Models;
 using Cinema_V2.Utilities;
+using Cinema_V2.Utilities.DBInitializer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
@@ -36,11 +37,22 @@ namespace Cinema_V2
 
             builder.Services.AddTransient<IEmailSender, EmailSender>();
 
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = "/Identity/Account/login";
+                options.AccessDeniedPath = "/#";
+               
+            });
 
+            builder.Services.AddScoped<IDBInitializer, DBInitializer>();
 
             var app = builder.Build();
 
-           
+            using (var scope = app.Services.CreateScope())
+            {
+                var initializer = scope.ServiceProvider.GetRequiredService<IDBInitializer>();
+                initializer.Initialize();
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -53,7 +65,10 @@ namespace Cinema_V2
             app.UseHttpsRedirection();
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
+            
+
 
             app.MapStaticAssets();
             app.MapControllerRoute(
